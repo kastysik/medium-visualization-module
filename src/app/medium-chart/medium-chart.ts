@@ -47,7 +47,7 @@ export class MediumChart implements OnChanges {
       },
 
       legend: {
-        position: 'top',
+        bottom: 8,
         data: ['Reference', 'Optimised'],
       },
 
@@ -113,14 +113,18 @@ export class MediumChart implements OnChanges {
       return '';
     }
 
-    return visibleItems
+    const compoundName = visibleItems[0].data.componentName;
+
+    const rows = visibleItems
       .map((item) => {
-        const unit = this.mode === 'absolute' && item.data.unit ? item.data.unit : '';
+        const unit = this.mode === 'absolute' && item.data.unit ? ` ${item.data.unit}` : '';
         const value = this.mode === 'relative' ? Number(item.value).toFixed(2) : item.value;
 
-        return `${item.marker} ${item.seriesName}: ${value} ${unit}`;
+        return `${item.marker} ${item.seriesName}: ${value}${unit}`;
       })
       .join('<br />');
+
+    return `<strong>${compoundName}</strong><br />${rows}`;
   }
 
   private toSeriesData(point: MediumChartPoint, opacity: number = 1): MediumBarDataItem {
