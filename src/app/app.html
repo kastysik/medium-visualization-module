@@ -1,3 +1,29 @@
-<main>
-  {{ title() }}
+<main class="page">
+  <header class="page__header">
+    <div>
+      <p class="page__title">Bioprocess medium composition</p>
+      <h2>{{ medium.name }}</h2>
+      <p>Compare reference and optimised concentrations.</p>
+    </div>
+    <div class="page__mode-toggle">
+      <button
+        type="button"
+        (click)="setMode('absolute')"
+        [class.page__mode-toggle--button-active]="mode === 'absolute'"
+      >
+        Absolute
+      </button>
+      <button
+        type="button"
+        (click)="setMode('relative')"
+        [class.page__mode-toggle--button-active]="mode === 'relative'"
+      >
+        Relative
+      </button>
+    </div>
+  </header>
+
+  <section class="page__chart">
+    <app-medium-chart [medium]="medium" [mode]="mode"></app-medium-chart>
+  </section>
 </main>

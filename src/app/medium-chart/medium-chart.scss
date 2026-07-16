@@ -1,0 +1,9 @@
+:host {
+  display: block;
+}
+
+.medium-chart {
+  width: 100%;
+  min-height: 420px;
+  height: clamp(420px, 45vw, 560px);
+}
