@@ -2,8 +2,15 @@
   display: block;
 }
 
-.medium-chart {
+.medium-chart,
+.empty-state {
   width: 100%;
   min-height: 420px;
   height: clamp(420px, 45vw, 560px);
+}
+
+.empty-state {
+  display: grid;
+  place-items: center;
+  text-align: center;
 }

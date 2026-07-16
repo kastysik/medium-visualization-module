@@ -1,6 +1,10 @@
-<div
-  echarts
-  [options]="chartOptions"
-  class="medium-chart"
-  aria-label="Reference and optimised medium chart"
-></div>
+@if (hasData) {
+  <div
+    echarts
+    [options]="chartOptions"
+    class="medium-chart"
+    aria-label="Reference and optimised medium chart"
+  ></div>
+} @else {
+  <div class="empty-state">No medium components available.</div>
+}

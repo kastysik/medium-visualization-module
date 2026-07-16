@@ -22,13 +22,12 @@ export class MediumChart implements OnChanges {
 
   chartOptions: EChartsCoreOption = {};
 
-  ngOnChanges() {
-    if (!this.medium) {
-      this.chartOptions = {};
-      return;
-    }
+  get hasData(): boolean {
+    return this.medium?.components.length > 0;
+  }
 
-    this.chartOptions = this.buildChartOptions();
+  ngOnChanges() {
+    this.chartOptions = this.hasData ? this.buildChartOptions() : {};
   }
 
   private buildChartOptions(): EChartsCoreOption {
